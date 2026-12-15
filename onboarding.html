@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding · Piloto Kyber Labs</title>
+<meta name="description" content="Pagamento confirmado. 5 minutinhos pra gente começar o piloto da sua clínica.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef2ff}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:13px;color:#22d3ee}
+h1{font-size:28px;line-height:1.15;margin:14px 0 8px}
+h1 span{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9c2e0;line-height:1.55;margin:0 0 8px}
+.card{background:#131a33;border:1px solid #26305a;border-radius:18px;padding:20px;margin-top:18px}
+label{display:block;font-weight:700;margin:18px 0 6px;font-size:15px}
+label:first-child{margin-top:0}
+small{color:#93a0c7;font-weight:400;display:block;margin-top:2px}
+input[type=text],input[type=tel],textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2c3866;background:#0d1430;color:#fff;font-size:16px}
+textarea{min-height:76px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{margin:0;font-weight:600;font-size:14px;background:#0d1430;border:1px solid #2c3866;border-radius:999px;padding:9px 14px;cursor:pointer}
+.opts input{accent-color:#a855f7;margin-right:6px}
+button{width:100%;margin-top:26px;padding:16px;border:0;border-radius:14px;background:linear-gradient(90deg,#06b6d4,#a855f7);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+button:disabled{opacity:.6}
+.micro{color:#93a0c7;font-size:13px;text-align:center;margin-top:12px;line-height:1.5}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok .big{font-size:44px}
+.ok p{color:#b9c2e0;line-height:1.6}
+.erro{display:none;background:#3b1220;border:1px solid #7f1d3a;color:#fecdd3;border-radius:12px;padding:14px;margin-top:16px;line-height:1.5;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">KYBER LABS</div>
+  <h1>Bem-vinda ao piloto 💜<br><span>Só 5 minutinhos pra começar.</span></h1>
+  <p class="sub">Pagamento confirmado. Preenche as informações da clínica que a gente já monta os primeiros posts e arruma tua ficha do Google.</p>
+  <p class="sub"><b>A gente nunca pede tua senha.</b> O acesso é feito do jeito oficial, com convite — te explicamos no final.</p>
+
+  <form id="form" class="card" novalidate>
+    <label>Nome da clínica *<input type="text" name="clinica" required autocomplete="organization"></label>
+    <label>Teu nome e cargo *<small>Quem vai aprovar os posts?</small><input type="text" name="responsavel" required autocomplete="name"></label>
+    <label>WhatsApp de quem aprova *<small>É pra esse número que vão os posts pra aprovação</small><input type="tel" name="whatsapp" required inputmode="tel" placeholder="(11) 99999-9999"></label>
+    <label>Instagram da clínica (@) *<input type="text" name="instagram" required placeholder="@suaclinica"></label>
+    <label>Link da ficha do Google (Google Meu Negócio) *<small>Se não tiver, escreve "não tenho"</small><input type="text" name="google" required></label>
+    <label>Cidade e bairro de atendimento *<input type="text" name="cidade" required></label>
+    <label>Quais serviços vocês mais querem divulgar? *</label>
+    <div class="opts" id="servicos">
+      <label><input type="checkbox" value="Implante">Implante</label>
+      <label><input type="checkbox" value="Clareamento">Clareamento</label>
+      <label><input type="checkbox" value="Ortodontia">Ortodontia</label>
+      <label><input type="checkbox" value="Avaliação/limpeza">Avaliação/limpeza</label>
+      <label><input type="checkbox" value="Prótese/protocolo">Prótese/protocolo</label>
+      <label><input type="checkbox" value="Harmonização">Harmonização</label>
+      <label><input type="checkbox" value="Outro">Outro</label>
+    </div>
+    <label>Horário de funcionamento *<small>Dias e horas</small><input type="text" name="horario" required placeholder="Seg a sex, 9h às 18h"></label>
+    <label>Tem alguma promoção ou condição especial nesses 14 dias?<small>Se não, deixa em branco</small><textarea name="promocao"></textarea></label>
+    <label>Tom dos posts *</label>
+    <div class="opts">
+      <label><input type="radio" name="tom" value="Mais sério e profissional" required>Mais sério e profissional</label>
+      <label><input type="radio" name="tom" value="Mais leve e próximo">Mais leve e próximo</label>
+    </div>
+    <label>Tem algo que NÃO pode postar?<small>Ex.: preço de procedimento, foto de paciente, algum serviço</small><textarea name="nao_postar"></textarea></label>
+    <label>Link de avaliação do Google<small>Se souber; se não, deixa em branco que a gente encontra</small><input type="text" name="avaliacao"></label>
+    <button type="submit" id="btn">Enviar e começar o piloto →</button>
+    <div class="erro" id="erro"></div>
+    <p class="micro">🔒 Sem senha, sem reunião. Tu aprova tudo pelo WhatsApp antes de publicar.</p>
+  </form>
+
+  <div class="card ok" id="ok">
+    <div class="big">🎉</div>
+    <h1>Pronto! Recebido.</h1>
+    <p>Em até 1 dia útil tu recebe no WhatsApp os primeiros posts pra aprovar — é só responder "aprovado" ou pedir ajuste por texto ou áudio.</p>
+    <p>Agora manda pra Kyra na DM a <b>logo da clínica</b> e <b>3 fotos</b> (recepção, consultório, equipe). Foto de celular serve 📸</p>
+    <p>Sobre o acesso: a gente nunca pede senha. Te mandamos o passo a passo pra adicionar a Kyber Labs como colaboradora no Instagram e na ficha do Google, do jeito oficial. Tu mantém o controle total e pode remover quando quiser.</p>
+  </div>
+</div>
+<script>
+document.getElementById('form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var f=e.target, btn=document.getElementById('btn'), erro=document.getElementById('erro');
+  erro.style.display='none';
+  var servicos=[...document.querySelectorAll('#servicos input:checked')].map(i=>i.value);
+  if(!f.checkValidity()||servicos.length===0){
+    erro.textContent='Falta preencher algum campo obrigatório (marcado com *), incluindo pelo menos um serviço.';
+    erro.style.display='block'; f.reportValidity(); return;
+  }
+  var d={_subject:'Onboarding piloto Kyber Labs — '+f.clinica.value,_template:'table'};
+  ['clinica','responsavel','whatsapp','instagram','google','cidade','horario','promocao','nao_postar','avaliacao'].forEach(k=>d[k]=f[k].value.trim());
+  d.servicos=servicos.join(', '); d.tom=f.querySelector('input[name=tom]:checked').value;
+  btn.disabled=true; btn.textContent='Enviando…';
+  try{
+    var r=await fetch('https://formsubmit.co/ajax/kyber97ai@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+    if(!r.ok) throw new Error(r.status);
+    f.style.display='none'; document.getElementById('ok').style.display='block'; window.scrollTo(0,0);
+  }catch(err){
+    btn.disabled=false; btn.textContent='Enviar e começar o piloto →';
+    erro.innerHTML='Não consegui enviar agora. Tenta de novo em instantes — ou manda um print desta tela pra Kyra na DM que a gente resolve por lá.';
+    erro.style.display='block';
+  }
+});
+</script>
+</body>
+</html>
